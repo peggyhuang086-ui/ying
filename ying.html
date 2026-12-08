@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="description" content="手機友善的每日結算管理工具，支援各系統獨立公式與結算紀錄。">
+  <title>每日結算管理工具</title>
+  <style>
+    :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f4f6fb;font-size:16px;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172033;--muted:#697386;--line:#e5e9f0;--blue:#3158d4;--pale:#edf2ff;--red:#c62828;--green:#16805b}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}.eyebrow{font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.04em}.title{font-size:26px;line-height:1.2;margin:7px 0 6px}.sub{margin:0;color:var(--muted);font-size:14px}.today{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap;padding-top:5px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 16px #17203308}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.hint{font-size:13px;color:var(--muted);line-height:1.55}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:13px;color:#4d586a;font-weight:600}.field input,.field select{width:100%;height:48px;border:1px solid #d8deea;border-radius:11px;padding:0 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3158d41a}.actions{display:flex;gap:9px;margin-top:14px}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:700}.primary{background:var(--blue);color:#fff;flex:1}.secondary{background:#eef1f6;color:#354052}.small{padding:8px 11px;font-size:13px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f7f8fb;border-radius:13px;padding:13px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;font-size:22px;margin-top:5px;font-variant-numeric:tabular-nums}.negative{color:var(--red)!important}.positive{color:var(--green)}.empty{color:var(--muted);text-align:center;padding:25px 10px;font-size:14px}.records{display:flex;flex-direction:column;gap:12px}.record{border:1px solid var(--line);border-radius:14px;padding:14px}.record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.record-name{font-weight:750;font-size:16px}.record-date{font-size:12px;color:var(--muted);margin-top:3px}.record-result{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.breakdown{border-top:1px solid var(--line);margin-top:11px;padding-top:10px;display:grid;gap:5px;color:#566174;font-size:13px}.breakrow{display:flex;justify-content:space-between;gap:8px}.record-bottom{display:flex;justify-content:flex-end;margin-top:10px}.formula-list{display:grid;gap:9px}.formula{border:1px solid var(--line);border-radius:12px;padding:12px}.formula-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.formula-name{font-weight:700}.formula-equation{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.45}.formula-edit{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.formula-edit .field input{height:42px}.formula-actions{display:flex;gap:7px}.danger{color:#a62929;background:#fff0f0}.footer{font-size:12px;color:var(--muted);text-align:center;padding:10px 6px}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#182033;color:#fff;padding:10px 15px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+    @media(max-width:460px){.wrap{padding:20px 13px 38px}.title{font-size:23px}.panel{padding:15px;border-radius:16px}.today{font-size:12px}.field input,.field select{height:50px}.btn{padding:13px 14px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div><div class="eyebrow">SETTLEMENT</div><h1 class="title">每日結算管理工具</h1><p class="sub">輸入金額與成數，逐筆計算並彙總今日結果</p></div><div class="today" id="todayLabel"></div></header>
+    <section class="panel" aria-labelledby="entryTitle">
+      <div class="panel-head"><h2 id="entryTitle">新增結算</h2><button class="btn secondary small" id="todayBtn" type="button">今天</button></div>
+      <div class="form-grid">
+        <div class="field"><label for="settleDate">結算日期</label><input id="settleDate" type="date"></div>
+        <div class="field"><label for="systemSelect">系統名稱</label><select id="systemSelect"></select></div>
+        <div class="field"><label for="winAmount">輸贏</label><input id="winAmount" type="number" inputmode="decimal" step="any" placeholder="例如 1200"></div>
+        <div class="field"><label for="refundAmount">退水</label><input id="refundAmount" type="number" inputmode="decimal" step="any" placeholder="例如 500"></div>
+        <div class="field"><label for="multiplier">成數</label><input id="multiplier" type="number" inputmode="decimal" step="any" value="1" placeholder="例如 1"></div>
+        <div class="field"><label for="note">備註（選填）</label><input id="note" type="text" maxlength="80" placeholder="可留空"></div>
+      </div>
+      <div class="actions"><button class="btn primary" id="addBtn" type="button">加入結算</button></div>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>當日總結</h2><div class="field" style="max-width:170px"><label for="filterDate" style="position:absolute;left:-9999px">查看日期</label><input id="filterDate" type="date" aria-label="查看日期"></div></div><div class="summary"><div class="metric"><span>筆數</span><strong id="countTotal">0</strong></div><div class="metric"><span>結算總額</span><strong id="sumTotal">0</strong></div></div></section>
+    <section class="panel"><div class="panel-head"><h2>結算明細</h2><button class="btn secondary small" id="exportBtn" type="button">匯出 CSV</button></div><div class="records" id="records"></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>系統公式設定</h2><div class="hint" style="margin-top:5px">每個系統獨立設定輸贏與退水係數；成數會乘上兩項。</div></div><button class="btn secondary small" id="addSystemBtn" type="button">新增系統</button></div><div class="formula-list" id="formulaList"></div></section>
+    <p class="footer">資料保存在目前裝置的瀏覽器中。換手機或清除瀏覽資料前，請先匯出 CSV 備份。</p>
+  </main><div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+  const KEY='daily-settlement-v1';
+  const defaults={systems:[{name:'金富翁',winRate:1,refundRate:0.013}],records:[]};
+  let data; try{data=JSON.parse(localStorage.getItem(KEY))||defaults}catch{data=defaults}
+  if(!Array.isArray(data.systems)||!data.systems.length)data.systems=defaults.systems;
+  if(!Array.isArray(data.records))data.records=[];
+  const $=id=>document.getElementById(id), nfmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:4}).format(Number(n)||0);
+  const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+  function amountClass(x){return Number(x)<0?'negative':Number(x)>0?'positive':''}
+  function calc(r){const sys=data.systems.find(s=>s.name===r.system)||{winRate:1,refundRate:0};const a=r.win*sys.winRate*r.multiplier;const b=r.refund*sys.refundRate*r.multiplier;return {a,b,total:a+b,sys}}
+  function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+  function render(){
+    const chosen=$('filterDate').value||localDate();$('todayLabel').textContent=`今天 ${localDate()}`;
+    const current=$('systemSelect').value; $('systemSelect').innerHTML=data.systems.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join(''); if(data.systems.some(s=>s.name===current))$('systemSelect').value=current;
+    const rows=data.records.filter(r=>r.date===chosen).sort((a,b)=>b.createdAt-a.createdAt);
+    const total=rows.reduce((sum,r)=>sum+calc(r).total,0);$('countTotal').textContent=rows.length;$('sumTotal').textContent=nfmt(total);$('sumTotal').className=amountClass(total);
+    $('records').innerHTML=rows.length?rows.map(r=>{const c=calc(r);return `<article class="record"><div class="record-top"><div><div class="record-name">${esc(r.system)}</div><div class="record-date">${esc(r.date)}${r.note?` · ${esc(r.note)}`:''}</div></div><div class="record-result ${amountClass(c.total)}">${c.total<0?'−':''}${nfmt(Math.abs(c.total))}</div></div><div class="breakdown"><div class="breakrow"><span>輸贏 ${nfmt(r.win)} × 係數 ${nfmt(c.sys.winRate)} × 成數 ${nfmt(r.multiplier)} = A</span><b class="${amountClass(c.a)}">${nfmt(c.a)}</b></div><div class="breakrow"><span>退水 ${nfmt(r.refund)} × 係數 ${nfmt(c.sys.refundRate)} × 成數 ${nfmt(r.multiplier)} = B</span><b class="${amountClass(c.b)}">${nfmt(c.b)}</b></div><div class="breakrow"><strong>A + B = 結算</strong><strong class="${amountClass(c.total)}">${nfmt(c.total)}</strong></div></div><div class="record-bottom"><button class="btn secondary small danger" data-delete="${r.id}" type="button">刪除</button></div></article>`}).join(''):'<div class="empty">這一天還沒有結算紀錄</div>';
+    $('formulaList').innerHTML=data.systems.map((s,i)=>`<div class="formula"><div class="formula-top"><div class="formula-name">${esc(s.name)}</div><div class="formula-actions"><button class="btn secondary small" data-edit="${i}" type="button">編輯</button>${s.name!=='金富翁'?`<button class="btn secondary small danger" data-remove="${i}" type="button">刪除</button>`:''}</div></div><div class="formula-equation">輸贏 × ${nfmt(s.winRate)} × 成數 ＋ 退水 × ${nfmt(s.refundRate)} × 成數</div><div id="edit-${i}"></div></div>`).join('');
+  }
+  $('todayLabel').textContent=`今天 ${localDate()}`;$('settleDate').value=localDate();$('filterDate').value=localDate();
+  $('todayBtn').onclick=()=>{$('settleDate').value=localDate();$('filterDate').value=localDate();render()};$('filterDate').onchange=render;
+  $('addBtn').onclick=()=>{const system=$('systemSelect').value;const win=Number($('winAmount').value||0),refund=Number($('refundAmount').value||0),multiplier=Number($('multiplier').value||0),date=$('settleDate').value;if(!system||!date){toast('請先選擇系統與日期');return}if(!$('winAmount').value&&!$('refundAmount').value){toast('請輸入輸贏或退水金額');return}data.records.push({id:Date.now()+Math.random(),date,system,win,refund,multiplier,note:$('note').value.trim(),createdAt:Date.now()});$('winAmount').value='';$('refundAmount').value='';$('note').value='';$('filterDate').value=date;save();toast('已加入結算')};
+  $('records').onclick=e=>{const b=e.target.closest('[data-delete]');if(b){data.records=data.records.filter(r=>String(r.id)!==b.dataset.delete);save();toast('已刪除紀錄')}};
+  $('addSystemBtn').onclick=()=>{const name=prompt('輸入新的系統名稱');if(!name)return;const clean=name.trim();if(!clean)return;if(data.systems.some(s=>s.name===clean)){toast('系統名稱已存在');return}data.systems.push({name:clean,winRate:1,refundRate:0});save();toast('已新增，請編輯公式係數')};
+  $('formulaList').onclick=e=>{const edit=e.target.closest('[data-edit]');if(edit){const i=Number(edit.dataset.edit),s=data.systems[i],holder=$(`edit-${i}`);if(holder.innerHTML){holder.innerHTML='';return}holder.innerHTML=`<div class="formula-edit"><div class="field"><label>輸贏係數</label><input id="wr-${i}" type="number" inputmode="decimal" step="any" value="${s.winRate}"></div><div class="field"><label>退水係數</label><input id="rr-${i}" type="number" inputmode="decimal" step="any" value="${s.refundRate}"></div></div><div class="actions"><button class="btn primary small" data-saveformula="${i}" type="button">儲存公式</button></div>`;return}const saveb=e.target.closest('[data-saveformula]');if(saveb){const i=Number(saveb.dataset.saveformula);data.systems[i].winRate=Number($(`wr-${i}`).value);data.systems[i].refundRate=Number($(`rr-${i}`).value);save();toast('公式已儲存');return}const remove=e.target.closest('[data-remove]');if(remove){const i=Number(remove.dataset.remove),name=data.systems[i].name;if(!confirm(`刪除「${name}」公式？既有紀錄會保留。`))return;data.systems.splice(i,1);save();toast('已刪除系統公式')}};
+  $('exportBtn').onclick=()=>{const lines=[['日期','系統','輸贏','退水','成數','輸贏係數','退水係數','A 輸贏結算','B 退水結算','總結','備註'],...data.records.map(r=>{const c=calc(r);return [r.date,r.system,r.win,r.refund,r.multiplier,c.sys.winRate,c.sys.refundRate,c.a,c.b,c.total,r.note||'']})];const csv='\ufeff'+lines.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`每日結算-${localDate()}.csv`;a.click();URL.revokeObjectURL(a.href)};
+  render();
+})();
+</script>
+</body></html>
